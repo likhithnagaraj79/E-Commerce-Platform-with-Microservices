@@ -1,0 +1,47 @@
+global:
+  imageRegistry: ""
+  imagePullSecrets: []
+  namespace: ecommerce
+
+replicaCount:
+  apiGateway: 2
+  userService: 2
+  productService: 2
+  orderService: 2
+  paymentService: 2
+  notificationService: 1
+
+image:
+  pullPolicy: IfNotPresent
+  tag: latest
+
+resources:
+  requests:
+    memory: "256Mi"
+    cpu: "250m"
+  limits:
+    memory: "512Mi"
+    cpu: "500m"
+
+postgres:
+  host: postgres-service
+  port: 5432
+  username: ecommerce
+
+redis:
+  host: redis-service
+  port: 6379
+
+kafka:
+  bootstrapServers: kafka-service:9092
+
+elasticsearch:
+  uris: http://elasticsearch-service:9200
+
+stripe:
+  secretKey: sk_test_placeholder
+  webhookSecret: whsec_placeholder
+
+jwt:
+  expiration: 86400000
+  refreshExpiration: 604800000
